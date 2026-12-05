@@ -3,17 +3,17 @@
   "keybinds": {
     "editor_open": "ctrl+g"
   },
-  "small_model": "ollama/qwen2.5:1.5b",
+  "small_model": "tensorfold/qwen3.5-2b",
   "provider": {
-    "ollama": {
+    "tensorfold": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (Mac)",
+      "name": "TensorFold (Mac)",
       "options": {
         "baseURL": "http://100.96.198.111:11434/v1",
-        "apiKey": "ollama"
+        "apiKey": "tensorfold"
       },
       "models": {
-        "qwen3.8:27b": {
+        "qwen3.8-27b": {
           "name": "Qwen 3.8 27B (Mac MLX)",
           "tools": true,
           "options": {
@@ -24,8 +24,8 @@
             "output": 16384
           }
         },
-        "qwen2.5:1.5b": {
-          "name": "Qwen 2.5 1.5B (Small/Title)",
+        "qwen3.5-2b": {
+          "name": "Qwen 3.5 2B (Small/Title)",
           "tools": false,
           "limit": {
             "context": 8192,
