@@ -3,6 +3,7 @@
   "keybinds": {
     "editor_open": "ctrl+g"
   },
+  "model": "tensorfold/qwen4-35b-a3b",
   "small_model": "tensorfold/qwen3.5-2b",
   "provider": {
     "tensorfold": {
@@ -13,6 +14,14 @@
         "apiKey": "tensorfold"
       },
       "models": {
+        "qwen4-35b-a3b": {
+          "name": "Qwen 4 35B A3B (Mac TFQ 4.05)",
+          "tools": true,
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
         "qwen3.8-27b": {
           "name": "Qwen 3.8 27B (Mac MLX)",
           "tools": true,
