@@ -45,7 +45,20 @@ nnoremap yr :!echo -n %c:r | wl-copy %i<cr>:echo expand('%"c:r') "is yanked to c
 filetype *.mp4,*.mkv,*.avi,*.mov setsid -f haruna %f >/dev/null 2>&1
 filetype * xdg-open
 
-command! zoxide :set noquickview | :let $FZF_RES = system('(zoxide query -l "%a"; fd -t d -d 1) | fzf --height 20 2>/dev/tty') | if $FZF_RES != '' | execute 'cd' fnameescape($FZF_RES) '%IU' | endif | redraw
+" Interactive zoxide + current subdirs picker via fzf
+command! zoxide :set noquickview
+    \ | let $FZF_RES = term('(zoxide query -l --exclude "$PWD" 2>/dev/null; fd -t d -d 1 -a) | sed "s|\(.\)/$|\1|" | awk "!seen[\$0]++" | fzf --layout=reverse --bind ctrl-p:up,ctrl-n:down --query "%a" 2>/dev/tty')
+    \ | if $FZF_RES != ''
+    \ |     execute 'cd' fnameescape($FZF_RES)
+    \ | endif
+
+" Direct zoxide jump (supports multiple keywords, e.g. :z proj src)
+command! z :let $Z_RES = system('zoxide query --exclude "$PWD" -- %a 2>/dev/null')
+    \ | if $Z_RES != ''
+    \ |     execute 'cd' fnameescape($Z_RES)
+    \ | else
+    \ |     echo 'zoxide: no match found'
+    \ | endif
 
 " Add directories I navigate to into zoxide
 autocmd DirEnter * !zoxide add %d %i
