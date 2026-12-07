@@ -16,7 +16,6 @@ mod_key = "Alt"
 autostart = [
     "noctalia",
     "input-remapper-control --command autoload",
-    "copyq --start-server",
 {{- if eq .chezmoi.hostname "sb-desktop" }}
     "~/.local/scripts/goxlr-launcher",
 {{- end }}
@@ -170,12 +169,6 @@ default_floating = true
 default_maximize = false
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
 
-# CopyQ — floating with 550px width
-[[window_rule]]
-match.app_id = "^com\\.github\\.hluk\\.copyq$"
-default_floating = true
-default_floating_size_px = { width = 550, height = 600 }
-
 [[window_rule]]
 match.title = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }
@@ -234,7 +227,7 @@ action = "overview-open"
 "Mod+D" = { action = "spawn fuzzel -i --hide-before-typing -l 3", repeat = false }
 "Mod+E" = { action = "spawn noctalia msg window-switcher", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
-"Mod+C" = { action = "spawn copyq toggle", repeat = false }
+"Mod+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Ctrl+N" = { action = "spawn /home/scott/.local/scripts/networkmanager_dmenu", repeat = false }
 "Mod+Shift+E" = "session-quit"
 "Super+L" = { action = "spawn noctalia msg session lock", repeat = false }
