@@ -27,8 +27,13 @@
           "tools": true,
           "reasoning": true,
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
           "options": {
             "reasoningEffort": "none"
@@ -52,8 +57,8 @@
             "output": 16384
           }
         },
-        "qwen3.5-2b": {
-          "name": "Qwen 3.5 2B (Small/Title)",
+        "lfm3-vl-2b": {
+          "name": "LFM3 v1 2B (Small/Title)",
           "tools": false,
           "limit": {
             "context": 8192,
