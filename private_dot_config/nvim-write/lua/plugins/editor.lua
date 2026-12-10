@@ -31,7 +31,7 @@ return {
 			words = { enabled = true },
 			notifier = { enabled = true },
 			zen = { enabled = true },
-			dashboard = { enabled = false },
+			dashboard = { enabled = true },
 			picker = { enabled = false },
 			explorer = { enabled = false },
 		},
