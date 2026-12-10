@@ -16,6 +16,8 @@ return {
 	},
 	opts = {
 		completion = {
+			-- blink.cmp is installed in this profile, so let Obsidian inject
+			-- its wiki-link / tag / new-note completion sources into it.
 			blink = true,
 			nvim_cmp = false,
 		},

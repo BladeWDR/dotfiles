@@ -24,6 +24,7 @@ vim.keymap.set(
 )
 
 vim.keymap.set("n", "<leader>cd", ":cd %:p:h<CR>:pwd<CR>", { desc = "Change directory to current file" })
+vim.keymap.set("n", "<leader>o", ":ObsidianToday<CR>", { desc = "Open Obsidian daily note" })
 vim.keymap.set("n", "<leader>W", ":PencilToggle<CR>", { desc = "Toggle Pencil soft wrapping" })
 vim.keymap.set("n", "<leader>z", ":setlocal spell spelllang=en_us<CR>", { desc = "Enable spelling" })
 

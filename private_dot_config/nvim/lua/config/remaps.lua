@@ -26,9 +26,6 @@ vim.keymap.set("n", "<leader>q", [[:s/\<<C-r><C-w>\>/"<C-r><C-w>"<CR>]])
 -- change the working directory to the current file.
 vim.keymap.set("n", "<leader>cd", ":cd %:p:h<CR>:pwd<CR>")
 
--- Open Obsidian daily note
-vim.keymap.set("n", "<leader>o", ":ObsidianToday<CR>")
-
 -- enable spellcheck
 vim.keymap.set("n", "<leader>z", ":setlocal spell spelllang=en_us<CR>")
 

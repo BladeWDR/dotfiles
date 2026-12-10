@@ -33,7 +33,7 @@ return {
 			zen = { enabled = true },
 			dashboard = { enabled = true },
 			picker = { enabled = false },
-			explorer = { enabled = false },
+			explorer = { enabled = true },
 		},
 		keys = {
 			{
