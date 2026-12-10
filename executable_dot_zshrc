@@ -164,13 +164,22 @@ fi
 #change ZSH autosuggest highlight color
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=006'
 ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
-# Set ctrl+space to accept suggestion.
-# The first binding covers normal typing; the second is required because
-# `menu select` (above) switches to the `menuselect` keymap while a menu is
-# shown, where ctrl+space was undefined and would tear the menu down (which in
-# vi mode looks like you hit escape / dropped to normal mode).
+# Set ctrl+space to accept the suggestion in every keymap. `menu select` (above)
+# switches to the `menuselect` keymap while a menu is shown, where ctrl+space was
+# undefined and zle rang the bell + tore the menu down (which in vi mode looked
+# like hitting escape / dropping to normal mode). Same for vicmd, so a stray
+# ctrl+space while in normal mode doesn't ding.
 bindkey '^ ' autosuggest-accept
+bindkey -M vicmd '^ ' autosuggest-accept
 bindkey -M menuselect '^ ' autosuggest-accept
+
+# Make ctrl+d act as EOF (exit the shell at an empty prompt; tmux then closes
+# the pane) in every keymap. `bindkey -v` binds it to `list-choices` in main and
+# leaves it undefined in menuselect, which made it get swallowed by completion
+# and "act like escape" when a menu was up.
+bindkey '^D' delete-char-or-eof
+bindkey -M vicmd '^D' delete-char-or-eof
+bindkey -M menuselect '^D' delete-char-or-eof
 
 # Start hook for direnv
 eval "$(direnv hook zsh)"
@@ -182,7 +191,15 @@ source_zsh_plugin zsh-autosuggestions
 source_zsh_plugin zsh-syntax-highlighting
 
 if which starship >/dev/null 2>&1; then
-    eval "$(starship init zsh)"
+    # Run the init only once per shell. Re-running it (e.g. via `source ~/.zshrc`)
+    # makes starship *wrap* the existing zle-keymap-select widget, and that wrapper
+    # then recurses on the next prompt redraw ("starship_zle-keymap-select-wrapped:
+    # maximum nested function level reached"). To pick up starship.toml changes,
+    # start a new shell (or `exec zsh`) instead of sourcing.
+    if [[ -z $_STARSHIP_INIT ]]; then
+        eval "$(starship init zsh)"
+        _STARSHIP_INIT=1
+    fi
 fi
 
 if [ -d /home/linuxbrew/ ]; then
