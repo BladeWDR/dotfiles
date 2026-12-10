@@ -3,8 +3,8 @@
   "keybinds": {
     "editor_open": "ctrl+g"
   },
-  "model": "tensorfold/qwen3.8-27b",
-  "small_model": "tensorfold/qwen3.5-2b",
+  "model": "tensorfold/qwen4-35b-a3b",
+  "small_model": "tensorfold/lfm3-vl-2b",
   "provider": {
     "tensorfold": {
       "npm": "@ai-sdk/openai-compatible",
@@ -17,6 +17,24 @@
         "qwen4-35b-a3b": {
           "name": "Qwen 4 35B A3B (Mac TFQ 4.05)",
           "tools": true,
+          "reasoning": true,
+          "options": {
+            "reasoningEffort": "none"
+          },
+          "variants": {
+            "none": {
+              "reasoningEffort": "none"
+            },
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          },
           "limit": {
             "context": 65536,
             "output": 16384
