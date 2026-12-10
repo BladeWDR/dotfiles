@@ -12,6 +12,9 @@ vim.keymap.set("n", "<leader>P", [[ "+P ]], { desc = "Paste before from system c
 
 vim.keymap.set({ "i", "v" }, "<C-c>", "<Esc>", { desc = "Escape" })
 
+-- toggle wrap / nowrap
+vim.keymap.set("n", "<leader>W", ":PencilToggle<CR>")
+
 -- Replace the word under the cursor after showing the substitution.
 vim.keymap.set(
 	"n",

@@ -1,9 +1,13 @@
 {
+  "embed.nvim": { "branch": "main", "commit": "0bda13fe4b5675bbc68048dce15838932c64bb43" },
+  "img-clip.nvim": { "branch": "main", "commit": "99848daf801789dbebe2192b475eb887d375002c" },
   "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
+  "lazygit.nvim": { "branch": "main", "commit": "8557434b285217fd0e284da252638567cebb3240" },
   "markdown-plus.nvim": { "branch": "main", "commit": "adc748e32a0be1267e04e8dd5377079cb866bb71" },
   "mauve.nvim": { "branch": "main", "commit": "bc01293cc10156ff10fc31885f0417f9bb21547b" },
   "mini.nvim": { "branch": "main", "commit": "040748f045a874174257a79a5cb3ac3e4d74e3bf" },
   "nvim-treesitter": { "branch": "main", "commit": "a7250f678e38943f12cd72c6d962ad564626c0aa" },
+  "obsidian.nvim": { "branch": "main", "commit": "d6b996733e76549dbbf4741c16640caead1dc8e0" },
   "oil.nvim": { "branch": "master", "commit": "b01b38ee78db96404c139f6c8f50a44be55fe66e" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
