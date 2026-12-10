@@ -26,9 +26,6 @@ vim.keymap.set("n", "<leader>q", [[:s/\<<C-r><C-w>\>/"<C-r><C-w>"<CR>]])
 -- change the working directory to the current file.
 vim.keymap.set("n", "<leader>cd", ":cd %:p:h<CR>:pwd<CR>")
 
--- toggle wrap / nowrap
-vim.keymap.set("n", "<leader>W", ":PencilToggle<CR>")
-
 -- Open Obsidian daily note
 vim.keymap.set("n", "<leader>o", ":ObsidianToday<CR>")
 
@@ -45,11 +42,16 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 -- Diagnostic keymaps
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
-vim.api.nvim_set_keymap('n', '<leader>ms', [[:w<CR>:!bash pandoc-wrapper.sh -o "%"<CR>]], { noremap = true, silent = true })
+vim.api.nvim_set_keymap(
+	"n",
+	"<leader>ms",
+	[[:w<CR>:!bash pandoc-wrapper.sh -o "%"<CR>]],
+	{ noremap = true, silent = true }
+)
 
 -- Yank current buffer path to system clipboard.
-vim.keymap.set('n', '<leader>yp', function()
-  local path = vim.fn.expand('%:p')
-  vim.fn.setreg('+', path)
-  print('Copied path: ' .. path)
+vim.keymap.set("n", "<leader>yp", function()
+	local path = vim.fn.expand("%:p")
+	vim.fn.setreg("+", path)
+	print("Copied path: " .. path)
 end, { noremap = true, silent = true })

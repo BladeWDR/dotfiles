@@ -9,14 +9,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	end,
 })
 
--- Automatically call vim-pencil when opening a Markdown file to get soft wrapping.
-vim.api.nvim_create_autocmd("BufEnter", {
-	pattern = "*.md",
-	callback = function()
-		vim.cmd(":PencilSoft")
-	end,
-})
-
 -- Notification on macro start
 vim.api.nvim_create_autocmd("RecordingEnter", {
 	callback = function()
