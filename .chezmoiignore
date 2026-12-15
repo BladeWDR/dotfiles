@@ -9,8 +9,18 @@ AppData
 {{ if eq .chezmoi.os "windows" }}
 *
 !AppData
-!.config/nvim/*
+!AppData/**
+!.config
+.config/*
+!.config/nvim
+!.config/nvim/**
+!.config/opencode
+!.config/opencode/**
 !.glzr
+!.glzr/**
 !.tmux.conf
+!.chezmoiscripts
+.chezmoiscripts/*
+!.chezmoiscripts/windows
 !.chezmoiscripts/windows/**
 {{ end }}
