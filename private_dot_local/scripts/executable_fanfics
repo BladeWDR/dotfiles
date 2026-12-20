@@ -299,15 +299,74 @@ def titlecase(text):
 def sanitize(name):
     """Make a string safe as a single filesystem path component.
 
-    On Linux and macOS the only characters that are truly illegal in a filename
-    are '/', '\\' and the null byte, so we keep ':' and '?' (which appear in
-    canonical AO3 fandom/title names).  Paths are also collapsed of repeated
-    whitespace.
+    The library is synced with syncthing to devices whose filesystems reject
+    some characters that Linux/macOS would happily accept, so we scrub the set
+    proactively:
+
+      '/' and '\\'      -> " "   (path separators on Linux/macOS)
+      '?', '*', '<',
+      '>', '"', '|'*    -> see below
+      ':'               -> " -"  (the Kobo eReader choked on it; " -" reads cleanly)
+
+    Windows is the strictest common denominator and forbids  \\ / : * ? " < > |
+    in a filename.  We map each to something clean:
+
+      '/' '\\' '|'      -> " "   (used as separators; become spaces)
+      ':'               -> " -"  (readable substitution)
+      '?' '*' '<' '>'
+      '"'               -> ""    (decorative; just drop them)
+
+    We also strip the C0 control range, emoji/symbols/other characters that
+    e-ink devices render as empty boxes (everything outside the printable set
+    we keep), and collapse runs of whitespace.
     """
-    name = name.replace("/", " ").replace("\\", " ")
-    name = re.sub(r"[\x00]", "", name)
+    # Separators -> space, colon -> " -", decorative punctuation -> drop.
+    name = (
+        name.replace("/", " ")
+            .replace("\\", " ")
+            .replace("|", " ")
+            .replace(":", " -")
+            .replace("?", "")
+            .replace("*", "")
+            .replace("<", "")
+            .replace(">", "")
+            .replace('"', "")
+    )
+    # C0/C1 control characters.
+    name = re.sub(r"[\x00-\x1f\x7f-\x9f]", "", name)
+    # Emoji, symbols, and other non-printable/unsupported code points.  We keep
+    # the Basic Multilingual Plane's printable letters/marks/punctuation/digits
+    # and general script characters (so accented Latin, CJK, Cyrillic, etc.
+    # survive) and drop everything else -- emoji, dingbats, private-use,
+    # non-characters, etc.
+    name = "".join(ch for ch in name if _is_safe_char(ch))
+    # Collapse whitespace and trim.
     name = re.sub(r"\s+", " ", name).strip()
     return name
+
+
+def _is_safe_char(ch):
+    """True for characters we keep in a path component.
+
+    Keeps printable characters from the BMP (excluding the control ranges) so
+    letters, digits, punctuation and non-Latin scripts survive, and drops emoji,
+    symbol blocks, private-use areas, surrogates and other non-characters that
+    some e-ink / filesystem targets render as tofu or reject outright.
+    """
+    cp = ord(ch)
+    if cp < 0x20 or 0x7f <= cp <= 0xa0:      # C0/C1 controls
+        return False
+    if cp > 0xFFFF:                           # astral plane: emoji, historic scripts
+        return False
+    if 0xD800 <= cp <= 0xDFFF:                # surrogates
+        return False
+    if 0xE000 <= cp <= 0xF8FF:                # private use area
+        return False
+    if 0xFFF9 <= cp <= 0xFFFB:                # interlinear annotation
+        return False
+    if cp in (0xFFFE, 0xFFFF) or (cp & 0xFFFE) == 0xFFFE:  # non-characters
+        return False
+    return True
 
 
 def build_path(output, meta, fandom):
@@ -341,11 +400,20 @@ def build_path(output, meta, fandom):
     return os.path.join(output, fandom, middle, fname)
 
 
-# Characters that are illegal in a filename on at least one common platform,
-# plus C0 control characters.  '/' and '\\' are the only ones that break paths
-# on Linux/macOS, but we reject the fuller set so a path built for one OS won't
-# silently produce something unusable on another.
-ILLEGAL_CHARS = set('/\\') | {chr(c) for c in range(0, 32)}
+# Characters that are illegal or undesirable in a filename on at least one of
+# the platforms this library syncs to (Linux, macOS, Android, Kobo eReader),
+# plus C0 control characters.  Windows is the strictest and forbids \ / : * ?
+# " < > |.  sanitize() removes all of these before a path is built; this set is
+# the final guard in validate_path() so nothing that could break a sync target
+# slips through.
+ILLEGAL_CHARS = set('/\\:*?"<>|') | {chr(c) for c in range(0, 32)}
+
+# Windows reserved device names (case-insensitive, with or without an extension).
+RESERVED_NAMES = {
+    "con", "prn", "aux", "nul",
+    *(f"com{i}" for i in range(1, 10)),
+    *(f"lpt{i}" for i in range(1, 10)),
+}
 
 
 def validate_path(path):
@@ -374,6 +442,11 @@ def validate_path(path):
             shown = "".join(repr(c)[1:-1] for c in bad)
             raise ParseError(
                 f"invalid character(s) in path component {comp!r}: {shown}"
+            )
+        stem = comp.split(".", 1)[0].lower()
+        if stem in RESERVED_NAMES:
+            raise ParseError(
+                f"path component {comp!r} is a reserved name on Windows"
             )
     return path
 
