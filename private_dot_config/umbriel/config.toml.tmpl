@@ -63,6 +63,9 @@ workspaces = ["9", "10"]
 
 [output.DP-2.layout]
 mode = "scrolling"
+{{- else if eq .chezmoi.hostname "scott-t480s" }}
+  [output.eDP-1]
+  scale = 1.25
 {{- end }}
 
 # ==============================================================================
@@ -125,6 +128,14 @@ sensitivity = 0.7
 {{- else }}
 sensitivity = 1.0
 {{- end }}
+
+[[input.device]]
+name = "Keychron Keychron Q11"
+options = ""
+
+[[input.device]]
+name = "Keychron Keychron Q11 Keyboard"
+options = ""
 
 # ==============================================================================
 # Layout
