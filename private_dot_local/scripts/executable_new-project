@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+folders=(
+  "chapters"
+  "references/characters"
+  "references/locations"
+  "outline"
+  "research"
+)
+
+for i in ${folders[@]}; do
+  mkdir -p "$i"
+done
+
+touch .storyteller
