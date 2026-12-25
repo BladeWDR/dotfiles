@@ -85,5 +85,17 @@
         }
       }
     }
+  },
+  "mcp": {
+    "servers": {
+      "artifact-server": {
+        "type": "remote",
+        "url": "https://artifact.ssb-tech.net/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:ARTIFACT_SERVER_API_KEY}"
+        }
+      }
+    }
   }
 }
