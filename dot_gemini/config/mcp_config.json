@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "artifact-server": {
+      "serverUrl": "https://artifact.ssb-tech.net/mcp",
+      "headers": {
+        "Authorization": "Bearer {env:ARTIFACT_SERVER_API_KEY}"
+      }
+    }
+  }
+}
